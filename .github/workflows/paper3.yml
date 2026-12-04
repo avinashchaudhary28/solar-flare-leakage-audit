@@ -1,9 +1,12 @@
 name: Paper 3 pilot (dimensionless twist)
 
-# Pre-registered pilot (paper3/PREREGISTRATION.md). Started by hand (workflow_dispatch only).
+# Pre-registered pilot (paper3/PREREGISTRATION.md). Runs on a push to branch paper3-twist that changes the code or this file, or by hand.
 # 1) p2_build.py builds the Paper 1/2 window tables  2) p3_build.py adds L and tau  3) p3_pilot.py, tuned and default
 # 4) commit the tables to results/paper3/pilot/
 on:
+  push:
+    branches: [paper3-twist]
+    paths: ["paper3/*.py", ".github/workflows/paper3.yml"]
   workflow_dispatch:
 
 permissions:
