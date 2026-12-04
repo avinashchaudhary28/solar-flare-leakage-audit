@@ -1,0 +1,73 @@
+name: Paper 3 pilot (dimensionless twist)
+
+# Pre-registered pilot (paper3/PREREGISTRATION.md). Started by hand (workflow_dispatch only).
+# 1) p2_build.py builds the Paper 1/2 window tables  2) p3_build.py adds L and tau  3) p3_pilot.py, tuned and default
+# 4) commit the tables to results/paper3/pilot/
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper3-pilot
+  cancel-in-progress: true
+
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      AUDIT_WORK: ${{ github.workspace }}/work
+      NBOOT: "1000"
+      NNULL: "19"
+      RESULTS_DIR: results/paper3/pilot
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q "pandas>=2.2" "numpy>=1.26" "scikit-learn>=1.5" requests drms netCDF4 xarray pyarrow && pip freeze > pip-freeze.txt
+      - uses: actions/cache@v4
+        with:
+          path: |
+            work/swan
+            work/pinn_data
+            work/hek_cache
+            work/flrpt
+            work/flsum_g16.nc
+          key: paper2-inputs-${{ hashFiles('audit/solar_flare_audit_v2.ipynb') }}
+          restore-keys: |
+            paper2-inputs-
+            audit-v2-inputs-
+      - name: Build Paper 2 tables
+        run: mkdir -p work && python paper2/p2_build.py "$GITHUB_WORKSPACE"
+      - name: Add size and twist columns
+        run: python paper3/p3_build.py
+      - name: Pre-registered comparisons (tuned models, primary)
+        run: python paper3/p3_pilot.py
+        env: {TUNED: "1"}
+      - name: Pre-registered comparisons (default models, robustness)
+        run: python paper3/p3_pilot.py
+      - name: Collect outputs
+        if: always()
+        run: |
+          mkdir -p work/p3_collect
+          cp pip-freeze.txt work/p3_collect/ || true
+          cp -r work/p3_out/. work/p3_collect/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paper3_pilot
+          path: work/p3_collect
+      - name: Commit results
+        if: success()
+        run: |
+          git fetch -q origin "${GITHUB_REF_NAME}" && git reset -q --hard "origin/${GITHUB_REF_NAME}"
+          rm -rf "$RESULTS_DIR" && mkdir -p "$RESULTS_DIR" && cp -r work/p3_collect/. "$RESULTS_DIR"/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$RESULTS_DIR"
+          git diff --cached --quiet && echo "no changes" && exit 0
+          git commit -m "Paper 3 pilot results (run ${{ github.run_number }})"
+          ok=0; for i in 1 2 3; do if git pull --rebase -q && git push; then ok=1; break; fi; git rebase --abort 2>/dev/null || true; sleep 10; done
+          [ "$ok" = 1 ] || { echo "push failed"; exit 1; }
