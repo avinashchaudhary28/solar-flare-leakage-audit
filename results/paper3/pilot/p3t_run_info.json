@@ -1,0 +1,14 @@
+{
+ "models": "tuned",
+ "lr_max_iter": 5000,
+ "lr_fits_not_converged": 0,
+ "n_null": 19,
+ "verdict_preregistered_rule": "no clear gain from dimensionless twist",
+ "rule": "for at least one of LR, HGB: SHT - SHL interval above zero AND observed dTSS above all 19 shuffled-tau nulls, on both splits G and B",
+ "n_boot": 1000,
+ "python": "3.12.16",
+ "sklearn": "1.9.1",
+ "pandas": "3.1.2",
+ "numpy": "2.5.5",
+ "minutes": 39.0
+}

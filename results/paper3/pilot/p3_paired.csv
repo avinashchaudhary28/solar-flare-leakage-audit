@@ -1,0 +1,13 @@
+comparison,meaning,split,model,dTSS,CI95,above_zero,below_zero
+SHT - SHL,primary: dimensionless twist beyond size and state+history,G,LR,-0.002,"[-0.006, 0.002]",False,False
+SHT - SHL,primary: dimensionless twist beyond size and state+history,G,HGB,0.006,"[-0.007, 0.020]",False,False
+SHT - SHL,primary: dimensionless twist beyond size and state+history,A,LR,0.001,"[-0.005, 0.007]",False,False
+SHT - SHL,primary: dimensionless twist beyond size and state+history,A,HGB,-0.003,"[-0.013, 0.010]",False,False
+SHT - SHL,primary: dimensionless twist beyond size and state+history,B,LR,-0.002,"[-0.006, 0.003]",False,False
+SHT - SHL,primary: dimensionless twist beyond size and state+history,B,HGB,-0.004,"[-0.012, 0.004]",False,False
+SHL - SH,"size L beyond state+history (secondary, reported only)",G,LR,-0.009,"[-0.015, -0.005]",False,True
+SHL - SH,"size L beyond state+history (secondary, reported only)",G,HGB,-0.004,"[-0.018, 0.009]",False,False
+SHL - SH,"size L beyond state+history (secondary, reported only)",A,LR,0.004,"[0.001, 0.008]",True,False
+SHL - SH,"size L beyond state+history (secondary, reported only)",A,HGB,0.024,"[-0.001, 0.054]",False,False
+SHL - SH,"size L beyond state+history (secondary, reported only)",B,LR,-0.001,"[-0.003, 0.000]",False,False
+SHL - SH,"size L beyond state+history (secondary, reported only)",B,HGB,-0.014,"[-0.026, -0.000]",False,True

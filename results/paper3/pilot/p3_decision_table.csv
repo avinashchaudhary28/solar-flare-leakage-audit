@@ -1,0 +1,5 @@
+split,model,dTSS,CI95,above_zero,exceeds_all_null
+G,LR,-0.002,"[-0.006, 0.002]",False,False
+G,HGB,0.006,"[-0.007, 0.020]",False,False
+B,LR,-0.002,"[-0.006, 0.003]",False,False
+B,HGB,-0.004,"[-0.012, 0.004]",False,False
